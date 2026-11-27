@@ -28,10 +28,10 @@ CONTINENT_COLORS = {
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
 
-FONT_SERIF_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
-FONT_SERIF_REG = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
-FONT_SANS_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-FONT_SANS_REG = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+FONT_SERIF_BOLD = str(BASE_DIR / "assets" / "fonts" / "LiberationSerif-Bold.ttf")
+FONT_SERIF_REG = str(BASE_DIR / "assets" / "fonts" / "LiberationSerif-Regular.ttf")
+FONT_SANS_BOLD = str(BASE_DIR / "assets" / "fonts" / "LiberationSans-Bold.ttf")
+FONT_SANS_REG = str(BASE_DIR / "assets" / "fonts" / "LiberationSans-Regular.ttf")
 
 def get_font(path, size):
     return ImageFont.truetype(path, size)
