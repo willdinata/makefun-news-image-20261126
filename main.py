@@ -265,6 +265,38 @@ ALSO_DATA = [
     {
         "id": 40, "continent": "GSPACE", "prefix": "Space:",
         "line": "ESA images the stadium-size crater left by NASA's DART asteroid impact. (ESA)", "lonlat": (-25.0, 63.0)
+    },
+    {
+        "id": 41, "continent": "AMERICAS", "prefix": "Washington:",
+        "line": "A second federal judge blocks Trump's birthright-citizenship order. (AP)", "lonlat": (-77.5, 38.3)
+    },
+    {
+        "id": 42, "continent": "EUROPE", "prefix": "Oslo:",
+        "line": "Norway blames Russian hackers for a dam malfunction. (Reuters)", "lonlat": (10.7, 59.9)
+    },
+    {
+        "id": 43, "continent": "ASIA", "prefix": "Tokyo:",
+        "line": "Japan orders Chinese vessels out of the disputed Senkaku Islands. (AP)", "lonlat": (139.7, 35.7)
+    },
+    {
+        "id": 44, "continent": "EUROPE", "prefix": "Bucharest:",
+        "line": "Romania charges opposition leader George Simion with inciting election violence. (AP)", "lonlat": (26.1, 44.4)
+    },
+    {
+        "id": 45, "continent": "ME", "prefix": "Jerusalem:",
+        "line": "Israeli judges urge prosecutors to drop the bribery case against Netanyahu. (Reuters)", "lonlat": (34.9, 31.5)
+    },
+    {
+        "id": 46, "continent": "ME", "prefix": "Riyadh:",
+        "line": "Saudi-led coalition intercepts two Houthi missiles bound for Riyadh. (Reuters)", "lonlat": (46.7, 24.6)
+    },
+    {
+        "id": 47, "continent": "AFRICA", "prefix": "Niamey:",
+        "line": "Suspected militants kill 13 soldiers in southwest Niger. (Reuters)", "lonlat": (2.1, 13.5)
+    },
+    {
+        "id": 48, "continent": "GSPACE", "prefix": "Culture:",
+        "line": "Duran Duran guitarist Andy Taylor dies at 65. (AP)", "lonlat": (-1.6, 54.9)
     }
 ]
 
@@ -363,25 +395,25 @@ def render():
     f_footer = get_font(FONT_SERIF_REG, 8.5)
 
     # 1. Masthead line
-    y = 30
+    y = 28
     draw.text((cx_min, y), "THE WORLD'S NEWS IN ONE PICTURE", font=f_masthead, fill=MUTED_RED)
-    right_text = "40 STORIES · 6 CONTINENTS · ALL FROM THURSDAY"
+    right_text = "48 STORIES · 6 CONTINENTS · ALL FROM THURSDAY"
     right_w = draw.textlength(right_text, font=f_masthead)
     draw.text((cx_max - right_w, y), right_text, font=f_masthead, fill=INK_COLOR)
-    y += 20
+    y += 19
 
     # 2. Date headline
     draw.text((cx_min, y), "Thursday 26 November 2026", font=f_date_head, fill=INK_COLOR)
-    y += 43
+    y += 42
 
     # Rules pairing (thick + thin)
     draw.line([(cx_min, y), (cx_max, y)], fill=INK_COLOR, width=3)
     y += 4
     draw.line([(cx_min, y), (cx_max, y)], fill=RULE_COLOR, width=1)
-    y += 7
+    y += 6
 
     # 3. Stat strip
-    stat_box_h = 22
+    stat_box_h = 20
     draw.rectangle([cx_min, y, cx_max, y + stat_box_h], fill=INK_COLOR)
     stat_text = "≈1M US HOMES WITHOUT POWER · 12,021 EBOLA CASES IN DR CONGO · €1.6TN EU BUDGET UNDECIDED · ~100,000 T OF GRAIN ON STRUCK SHIPS · 15–25% US TARIFFS PROPOSED ON 14 ECONOMIES"
     stat_size = 10
@@ -390,11 +422,11 @@ def render():
     f_stat_fit = get_font(FONT_SANS_BOLD, stat_size)
     stat_w = draw.textlength(stat_text, font=f_stat_fit)
     stat_x = cx_min + (c_width - stat_w) / 2
-    draw.text((stat_x, y + 6), stat_text, font=f_stat_fit, fill=SHEET_COLOR)
-    y += stat_box_h + 5
+    draw.text((stat_x, y + 5), stat_text, font=f_stat_fit, fill=SHEET_COLOR)
+    y += stat_box_h + 4
 
     # 4. Timeline ribbon
-    time_box_h = 18
+    time_box_h = 17
     draw.rectangle([cx_min, y, cx_max, y + time_box_h], fill=DEEP_SLATE)
     time_text = "THURSDAY AS IT UNFOLDED — SEOUL HIKES RATES → KYIV & ODESA STRUCK → DRONE DEBRIS KILLS TWO IN KUWAIT → BRUSSELS DEADLOCKED → NOR'EASTER PEAKS OVER THE US EAST"
     time_size = 9.5
@@ -404,7 +436,7 @@ def render():
     time_w = draw.textlength(time_text, font=f_time_fit)
     time_x = cx_min + (c_width - time_w) / 2
     draw.text((time_x, y + 4), time_text, font=f_time_fit, fill=SHEET_COLOR)
-    y += time_box_h + 8
+    y += time_box_h + 6
 
     # 5. Leads row (3 columns, width 310, gutter 14)
     lead_col_w = 310
@@ -511,7 +543,7 @@ def render():
         r_i = idx // tile_cols
         c_i = idx % tile_cols
         col_x = cx_min + c_i * (tile_w + tile_gutter)
-        row_y = tile_y_start + r_i * 168
+        row_y = tile_y_start + r_i * 162
         c_color = CONTINENT_COLORS.get(tile["continent"], INK_COLOR)
 
         # Asset panel
@@ -578,18 +610,18 @@ def render():
         desc_lines = wrap_text(draw, tile["description"], f_tile_desc, tile_w)
         for dl in desc_lines[:3]:
             draw.text((col_x, ty), dl, font=f_tile_desc, fill=BODY_COLOR)
-            ty += 11
+            ty += 10.5
         ty += 2
 
         # Why line
         why_lines = wrap_text(draw, tile["why"], f_tile_why, tile_w)
         for wl in why_lines[:2]:
             draw.text((col_x, ty), wl, font=f_tile_why, fill=MUTED_RED)
-            ty += 11
+            ty += 10.5
 
-    y = tile_y_start + 340
+    y = tile_y_start + 328
     draw.line([(cx_min, y), (cx_max, y)], fill=RULE_COLOR, width=1)
-    y += 6
+    y += 5
 
     # 7. Bottom band — dynamic vertical flow
     band_y = y
@@ -623,7 +655,7 @@ def render():
         pts = [l_xy(lon, lat) for lon, lat in poly]
         draw.polygon(pts, fill=water_cut_color)
 
-    # Draw dots for ALL ALSO items (14–40)
+    # Draw dots for ALL ALSO items (14–48)
     for item in ALSO_DATA:
         lon, lat = item["lonlat"]
         dx, dy = l_xy(lon, lat)
@@ -647,7 +679,7 @@ def render():
         draw.text((tx, ty), num_str, font=f_pin_num, fill=(255, 255, 255))
 
     my += m_box_h + 3
-    draw.text((map_x, my), "Pins: stories 1–13 · dots: 14–40", font=f_lead_why, fill=BODY_COLOR)
+    draw.text((map_x, my), "Pins: stories 1–13 · dots: 14–48", font=f_lead_why, fill=BODY_COLOR)
     my += 12
 
     # Legend under caption, TWO rows
@@ -683,8 +715,8 @@ def render():
     # --- ALSO block (right) ---
     also_w = cx_max - also_x  # 992 - 312 = 680
     col_w2 = (also_w - 12) / 2  # (680 - 12) / 2 = 334
-    left_items = [item for item in ALSO_DATA if 14 <= item["id"] <= 26]
-    right_items = [item for item in ALSO_DATA if 27 <= item["id"] <= 40]
+    left_items = [item for item in ALSO_DATA if 14 <= item["id"] <= 30]
+    right_items = [item for item in ALSO_DATA if 31 <= item["id"] <= 48]
 
     def draw_also_column(items, start_x, start_y):
         cur_y = start_y
@@ -719,8 +751,8 @@ def render():
                     draw.text((text_x + pref_w, cur_y), parts[1], font=f_also_text, fill=BODY_COLOR)
                 else:
                     draw.text((text_x, cur_y), l_text, font=f_also_text, fill=BODY_COLOR)
-                cur_y += 8.8
-            cur_y += 1.5
+                cur_y += 8.6
+            cur_y += 1.2
         return cur_y
 
     ay = band_y + 15
@@ -736,10 +768,10 @@ def render():
     dc_box_y = band_end + 10
     dc_text = "DATE CHECK — NOT 26 NOVEMBER, SO NOT PICTURED: the Cairo/Giza fuel-tanker fire (25 Nov; Egypt detained the driver on the 26th) · the Pakistani astronaut's Tiangong docking (25 Nov) · the UK energy price-cap announcement (25 Nov). Every story on this page happened or was first reported on Thursday 26 November 2026."
     dc_lines = wrap_text(draw, dc_text, f_datecheck, c_width - 16)
-    dc_box_h = (len(dc_lines) * 10.5) + 9
+    dc_box_h = (len(dc_lines) * 10.2) + 8
     draw.rectangle([cx_min, dc_box_y, cx_max, dc_box_y + dc_box_h], fill=(240, 234, 218), outline=MUTED_RED, width=1)
     for li, lt in enumerate(dc_lines):
-        draw.text((cx_min + 8, dc_box_y + 5 + li * 10.5), lt, font=f_datecheck, fill=INK_COLOR)
+        draw.text((cx_min + 8, dc_box_y + 5 + li * 10.2), lt, font=f_datecheck, fill=INK_COLOR)
     date_check_bottom = dc_box_y + dc_box_h
 
     # 9. Footer
@@ -750,7 +782,9 @@ def render():
     fr_w = draw.textlength(footer_right, font=f_footer)
     draw.text((cx_max - fr_w, footer_y), footer_right, font=f_footer, fill=BODY_COLOR)
 
-    if footer_y + 12 > 1002:
+    print(f"DIAG band_end={band_end} footer_y={footer_y}")
+
+    if footer_y + 12 > 1000:
         print("OVERFLOW")
 
     # Output path rule handling
